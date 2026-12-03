@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>웹 앱 포트폴리오 모음</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1b2430;
+      --muted: #5d6b7c;
+      --accent: #2f6fed;
+      --border: #dce3ec;
+      --shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #10161f;
+        --card: #1a222e;
+        --text: #eaf0f8;
+        --muted: #9aa8ba;
+        --accent: #6b9bff;
+        --border: #2c3849;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(47, 111, 237, 0.14);
+    }
+
+    .icon {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+      line-height: 1;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+      margin-bottom: 20px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .cta {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>웹 애플리케이션 모음</h1>
+      <p>카드를 클릭하면 각 웹 앱으로 이동합니다.</p>
+    </header>
+
+    <section class="grid" aria-label="프로젝트 목록">
+      <a class="card" href="./weather_step06/weather-app-integrated.html">
+        <div class="icon" aria-hidden="true">☀️</div>
+        <h2>지역별 날씨</h2>
+        <p>Open-Meteo API와 현재 위치(GPS)를 연동해 24시간 기온 그래프, 시간별·7일 예보 및 즐겨찾기를 제공하는 날씨 대시보드입니다.</p>
+        <div class="tags">
+          <span class="tag">Open-Meteo API</span>
+          <span class="tag">SVG 그래프</span>
+          <span class="tag">localStorage</span>
+        </div>
+        <span class="cta">열어보기 →</span>
+      </a>
+
+      <a class="card" href="./Seoul_GoogleMaps_GPS_Navigation/Seoul_GoogleMaps_GPS_Navigation.html">
+        <div class="icon" aria-hidden="true">🗺️</div>
+        <h2>서울 길찾기</h2>
+        <p>Google Maps API와 GPS 위치 추적을 활용해 서울 지역 장소 검색 및 대중교통·자동차·도보·자전거 경로를 안내하는 지도 앱입니다.</p>
+        <div class="tags">
+          <span class="tag">Google Maps API</span>
+          <span class="tag">GPS 추적</span>
+          <span class="tag">Routes</span>
+        </div>
+        <span class="cta">열어보기 →</span>
+      </a>
+
+      <a class="card" href="./경복궁앱/Gyeongbokgung.html">
+        <div class="icon" aria-hidden="true">🏯</div>
+        <h2>경복궁 문화유산 탐방</h2>
+        <p>jQuery Mobile로 제작한 모바일 가이드 앱으로, 궁궐 소개, 영상, 테마 음악, 사진 갤러리 팝업 기능을 제공합니다.</p>
+        <div class="tags">
+          <span class="tag">jQuery Mobile</span>
+          <span class="tag">멀티미디어</span>
+          <span class="tag">갤러리 팝업</span>
+        </div>
+        <span class="cta">열어보기 →</span>
+      </a>
+    </section>
+
+    <footer>
+      Hosted on GitHub Pages
+    </footer>
+  </main>
+</body>
+</html>
